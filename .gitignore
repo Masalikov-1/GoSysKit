@@ -1,0 +1,17 @@
+# Build binaries
+gsyskit
+*.exe
+*.out
+*.test
+
+# Coverage
+coverage.out
+coverage.html
+
+# IDE
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
