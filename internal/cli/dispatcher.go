@@ -133,6 +133,9 @@ func Run() {
 	case "hardware":
 		runHardware(command.Args)
 
+	case "network":
+		runNetwork(command.Args)
+
 	case "config":
 		if len(command.Args) > 0 {
 			handleError(newCLIError(

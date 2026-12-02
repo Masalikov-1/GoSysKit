@@ -23,7 +23,10 @@ func showHelp(topic string) {
 	case "build":
 		showBuildHelp()
 	case "hardware":
+		fmt.Println("  network  - Inspect network interfaces and statistics")
 		showHardwareHelp()
+	case "network":
+		showNetworkHelp()
 	default:
 		Warning("Unknown help topic: " + topic)
 		showMainHelp()
@@ -52,6 +55,7 @@ func showMainHelp() {
 	fmt.Println("  gsyskit help monitor")
 	fmt.Println("  gsyskit help exec")
 	fmt.Println("  gsyskit help hardware")
+	fmt.Println("  gsyskit help network")
 	fmt.Println("  gsyskit help config")
 	fmt.Println("  gsyskit help version")
 	fmt.Println("  gsyskit help build")
@@ -171,5 +175,20 @@ func showBuildHelp() {
 	fmt.Println("  Build date")
 	fmt.Println("  Go runtime")
 	fmt.Println("  Target platform")
+	Reset()
+}
+func showNetworkHelp() {
+	Header("NETWORK INSPECTOR HELP")
+	Section("Description")
+	fmt.Println("  Inspect network interfaces, IP addresses, and traffic statistics.")
+	Section("Usage")
+	fmt.Println("  gsyskit network [subcommand]")
+	Section("Subcommands")
+	fmt.Println("  ip       - Inspect IPv4 and IPv6 addresses")
+	fmt.Println("  stats    - Inspect network traffic statistics")
+	Section("Examples")
+	fmt.Println("  gsyskit network")
+	fmt.Println("  gsyskit network ip")
+	fmt.Println("  gsyskit network stats")
 	Reset()
 }
