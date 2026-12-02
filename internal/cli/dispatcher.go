@@ -3,6 +3,7 @@ package cli
 import (
 	"os"
 
+	"github.com/Masalikov-1/GoSysKit/internal/config"
 	"github.com/Masalikov-1/GoSysKit/internal/filesystem"
 	"github.com/Masalikov-1/GoSysKit/internal/monitor"
 	"github.com/Masalikov-1/GoSysKit/internal/process"
@@ -78,7 +79,10 @@ func Run() {
 				return
 			}
 
-			if err := process.Execute(command.Args[0], command.Args[1:]...); err != nil {
+			if err := process.Execute(
+				command.Args[0],
+				command.Args[1:]...,
+			); err != nil {
 				handleError(err)
 			}
 
@@ -104,14 +108,18 @@ func Run() {
 			return
 		}
 
-		if err := process.Execute(command.Args[0], command.Args[1:]...); err != nil {
+		if err := process.Execute(
+			command.Args[0],
+			command.Args[1:]...,
+		); err != nil {
 			handleError(err)
 		}
 
 	case "monitor":
 		if len(command.Args) == 0 {
 			monitor.Inspect()
-		} else if len(command.Args) == 1 && command.Args[0] == "--watch" {
+		} else if len(command.Args) == 1 &&
+			command.Args[0] == "--watch" {
 			monitor.Watch()
 		} else {
 			handleError(newCLIError(
@@ -121,6 +129,21 @@ func Run() {
 			))
 			showHelp("monitor")
 		}
+
+	case "hardware":
+		runHardware(command.Args)
+
+	case "config":
+		if len(command.Args) > 0 {
+			handleError(newCLIError(
+				ErrInvalidArgument,
+				"Config command does not accept arguments.",
+				"Usage: gsyskit config",
+			))
+			return
+		}
+		showConfig()
+
 	case "build":
 		if len(command.Args) > 0 {
 			handleError(newCLIError(
@@ -159,3 +182,6 @@ func Run() {
 		showHelp("")
 	}
 }
+
+// Keep the config package referenced by the CLI integration.
+var _ = config.Default
